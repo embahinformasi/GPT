@@ -16,8 +16,23 @@ await mkdir(framesDir, { recursive: true });
 
 const browser = await chromium.launch({ headless: true });
 const page = await browser.newPage({ viewport: { width: 1080, height: 1920 }, deviceScaleFactor: 1 });
-await page.goto(new URL("../src/scene.html", import.meta.url).href);
-await page.waitForFunction(() => [...document.images].every(img => img.complete && img.naturalWidth > 0), null, { timeout: 60000 });
+await page.goto(new URL("../src/scene.html", import.meta.url).href, { waitUntil: "domcontentloaded", timeout: 30000 });
+// External archive images may be blocked or slow on hosted runners. Wait briefly,
+// then replace unavailable images with a clean in-frame archive placeholder.
+await page.evaluate(async () => {
+  const images = [...document.images];
+  await Promise.race([
+    Promise.all(images.map(img => img.decode().catch(() => {}))),
+    new Promise(resolve => setTimeout(resolve, 12000))
+  ]);
+  for (const img of images) {
+    if (!img.complete || img.naturalWidth === 0) {
+      const svg = '<svg xmlns="http://www.w3.org/2000/svg" width="900" height="1100" viewBox="0 0 900 1100"><rect width="900" height="1100" fill="#172126"/><path d="M120 850 Q220 620 390 650 Q520 430 700 650 L790 850Z" fill="#34434a" stroke="#9aa7a5" stroke-width="8"/><circle cx="450" cy="430" r="170" fill="none" stroke="#78888a" stroke-width="5" stroke-dasharray="12 14"/><text x="450" y="980" fill="#d8d4c8" font-family="Arial" font-size="30" text-anchor="middle" letter-spacing="5">ARCHIVE IMAGE UNAVAILABLE</text></svg>';
+      img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+      img.alt = 'Placeholder arsip; foto eksternal tidak dapat dimuat';
+    }
+  }
+});
 
 for (let i = 0; i < total; i++) {
   const seconds = i / fps;
