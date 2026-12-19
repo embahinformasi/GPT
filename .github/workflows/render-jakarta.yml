@@ -1,4 +1,4 @@
-name: Render Miniatur Jakarta
+name: Render Homo floresiensis Archive Documentary
 
 on:
   push:
@@ -6,9 +6,9 @@ on:
   workflow_dispatch:
     inputs:
       duration:
-        description: "Durasi video dalam detik (5–120)"
+        description: "Durasi video dalam detik (5–180)"
         required: true
-        default: "15"
+        default: "123"
         type: string
 
 permissions:
@@ -17,7 +17,7 @@ permissions:
 jobs:
   render:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 40
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -37,15 +37,16 @@ jobs:
           npm install
           npx playwright install --with-deps chromium
 
-      - name: Render vertical video
+      - name: Render vertical documentary
         run: npm run render
         env:
-          DURATION: ${{ inputs.duration }}
+          DURATION: ${{ inputs.duration || '123' }}
+          VOICEOVER_URL: "https://assets.vidiq.com/voiceovers/a225bb12-6f7e-436b-8656-c3c1edbcbb75/956d90c9-8cf0-44c2-9bda-c6c57d35864a.mp3"
 
       - name: Upload MP4 artifact
         uses: actions/upload-artifact@v4
         with:
-          name: jakarta-miniature-video
-          path: output/jakarta-miniature.mp4
+          name: homo-floresiensis-archive-video
+          path: output/flores-hobbit-archive.mp4
           if-no-files-found: error
           retention-days: 7
