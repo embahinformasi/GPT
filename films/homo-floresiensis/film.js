@@ -81,6 +81,7 @@ function draw(t){
  ctx.fillText("LEMO OPUSCAR",835,1888);
 }
 window.DUR=DUR;
-window.READY=true;
+window.READY=false;
+Promise.all([new Promise((ok,fail)=>{skull.onload=ok;skull.onerror=()=>fail(new Error('LB1 cast image failed to load'));}),new Promise((ok,fail)=>{cave.onload=ok;cave.onerror=()=>fail(new Error('Liang Bua archive image failed to load'));})]).then(()=>{window.READY=true;}).catch(e=>{window.__ASSET_ERROR=String(e);console.error(e);});
 window.render=draw;
 window.TEXTS=(t)=>[];
