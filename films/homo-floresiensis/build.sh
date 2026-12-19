@@ -7,8 +7,8 @@ export LIB
 cd "$HERE"
 mkdir -p assets output
 curl -fL --retry 3 -o assets/lb1-cast.jpg "https://upload.wikimedia.org/wikipedia/commons/5/56/Homo_floresiensis_IMG_2938.JPG"
-curl -fL --retry 3 -o assets/liang-bua-cave.jpg "https://upload.wikimedia.org/wikipedia/commons/0/0a/Homo_floresiensis_cave.jpg"
-python3 - <<'PY'
+curl -fL --retry 3 -o assets/liang-bua-cave.jpg "https://upload.wikimedia.org/wikipedia/commons/d/d3/Homo_floresiensis_cave.jpg"
+"$LIB/.venv/bin/python" - <<'PY'
 from PIL import Image
 for p in ["assets/lb1-cast.jpg","assets/liang-bua-cave.jpg"]:
  im=Image.open(p); im.verify()
