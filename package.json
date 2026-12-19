@@ -1,12 +1,8 @@
 {
-  "name": "miniatur-jakarta-tilt-shift",
-  "version": "1.0.0",
+  "name": "homo-floresiensis-archive-documentary",
+  "version": "2.0.0",
   "private": true,
   "type": "module",
-  "scripts": {
-    "render": "node scripts/render.mjs"
-  },
-  "devDependencies": {
-    "playwright": "^1.58.0"
-  }
+  "scripts": { "render": "node scripts/render.mjs" },
+  "devDependencies": { "playwright": "^1.58.0" }
 }

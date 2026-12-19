@@ -3,37 +3,39 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=1080,initial-scale=1">
-<title>Jakarta Miniature Traffic</title>
+<title>Homo floresiensis — Archive Light Table</title>
 <link rel="stylesheet" href="./style.css">
 </head>
 <body>
 <main id="stage">
-  <div class="sky"></div>
-  <div class="city">
-    <div class="park park-a"></div><div class="park park-b"></div>
-    <div class="water"></div>
-    <div class="block block-a"></div><div class="block block-b"></div>
-    <div class="block block-c"></div><div class="block block-d"></div>
-    <div class="block block-e"></div><div class="block block-f"></div>
-    <div class="road road-h"></div><div class="road road-v"></div>
-    <div class="road road-diag"></div>
-    <div class="lane-mark lane-h"></div><div class="lane-mark lane-v"></div>
-    <div id="traffic"></div>
-    <div class="station"><span>MRT</span></div>
-    <div class="label label-a">KAWASAN PERKOTAAN</div>
-    <div class="label label-b">JAKARTA</div>
-  </div>
-  <div class="vignette"></div>
   <header>
-    <div class="eyebrow">DOKUMENTER MINIATUR • INDONESIA</div>
-    <h1>JAKARTA<br><em>TERJEBAK MACET</em></h1>
-    <p>Kota besar, waktu yang terbuang.</p>
+    <div class="eyebrow">ARSIP PENELITIAN • INDONESIA TIMUR</div>
+    <div class="series">FIELD NOTES / HUMAN ORIGINS</div>
+    <h1>MANUSIA<br><em>HOBBIT</em></h1>
+    <p>Jejak manusia purba dari Liang Bua, Flores</p>
   </header>
+  <section class="tabletop">
+    <div class="catalogue"><span>SPECIMEN FILE</span><strong>LB1 / FLORES</strong><small>HOMO FLORESIENSIS</small></div>
+    <div class="specimen active" id="image-skull">
+      <img src="https://humanorigins.si.edu/sites/default/files/styles/full_width/public/images/landscape/floresiensis_skull_JC_3qtr_lt_l.jpg.webp?itok=16Sx8xgi" alt="Foto tengkorak LB1 dari Smithsonian Human Origins Program">
+      <div class="photo-credit">FOTO: JENNIFER CLARK / SMITHSONIAN INSTITUTION</div>
+    </div>
+    <div class="specimen" id="image-skeleton">
+      <img src="https://humanorigins.si.edu/sites/default/files/styles/portrait/public/images/portrait/floresiensis_LB1_skeleton_front_CC_p_0.jpg.webp?itok=B5MFTX9p" alt="Foto kerangka LB1 dari Smithsonian Institution">
+      <div class="photo-credit">FOTO: CHIP CLARK / SMITHSONIAN INSTITUTION</div>
+    </div>
+    <div class="redline"></div>
+    <div class="label" id="tag">LIANG BUA • FLORES • 2003</div>
+    <div class="frame" id="frame-no">01 / 08</div>
+  </section>
   <section class="lower">
-    <div class="time-chip" id="clock">×24 TIME-LAPSE</div>
-    <div class="caption" id="caption">Pagi datang. Jalanan mulai dipenuhi kendaraan.</div>
-    <div class="progress"><i id="progress"></i></div>
-    <div class="footer">ILUSTRASI VISUAL • DATA DAN SUMBER DITAMPILKAN TERPISAH</div>
+    <div class="section-label">CATATAN LAPANGAN / TEMUAN UTAMA</div>
+    <h2 id="title">PENEMUAN DI FLORES</h2>
+    <p id="caption">Tahun 2003. Di Gua Liang Bua, Flores, tim arkeologi menemukan sisa kerangka manusia purba yang mengejutkan dunia.</p>
+    <div class="timeline"><i id="progress"></i></div>
+    <div class="source-note">SUMBER FAKTA: SMITHSONIAN HUMAN ORIGINS PROGRAM • NATURE (2004, 2016)</div>
+    <div class="rights-note">CATATAN: FOTO KOLEKSI/REKAM DOKUMENTASI; BUKAN REKONSTRUKSI VISUAL AI.</div>
+    <div class="footer">ARCHIVE LIGHT TABLE / DOCUMENTARY SERIES</div>
   </section>
 </main>
 <script src="./scene.js"></script>
