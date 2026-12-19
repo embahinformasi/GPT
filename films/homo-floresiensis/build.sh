@@ -9,7 +9,7 @@ mkdir -p assets output
 # Original, rights-checked documentation photographs. No generated fossil images or placeholders.
 curl -fL --retry 3 -o assets/lb1-cast.jpg "https://upload.wikimedia.org/wikipedia/commons/5/56/Homo_floresiensis_IMG_2938.JPG"
 curl -fL --retry 3 -o assets/liang-bua-cave.jpg "https://upload.wikimedia.org/wikipedia/commons/d/d3/Homo_floresiensis_cave.jpg"
-curl -fL --retry 3 -o assets/liang-bua-interior.jpg "https://live.staticflickr.com/1512/26066080056_bc88697bc3_o.jpg"
+curl -fL --retry 3 -o assets/liang-bua-interior.jpg "https://upload.wikimedia.org/wikipedia/commons/b/b6/20160328122708_-_The_inside_of_the_Liang_Bua_hobbit_cave_%28homo_floresiensis%29_%2826066080056%29.jpg"
 "$LIB/.venv/bin/python" - <<'PY'
 from PIL import Image
 for p in ["assets/lb1-cast.jpg","assets/liang-bua-cave.jpg","assets/liang-bua-interior.jpg"]:
