@@ -1,6 +1,8 @@
 name: Render Miniatur Jakarta
 
 on:
+  push:
+    branches: [main]
   workflow_dispatch:
     inputs:
       duration:
