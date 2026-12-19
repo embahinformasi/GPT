@@ -18,7 +18,7 @@ jobs:
       - name: Fetch Lemo Opuscar engine
         run: |
           git clone --depth 1 https://github.com/lemomo-ai/lemo-opuscar.git .lemo-opuscar
-          LEMO_OPUSCAR_HOME: ${{ github.workspace }}/.lemo-opuscar
+          export LEMO_OPUSCAR_HOME="$GITHUB_WORKSPACE/.lemo-opuscar"
           sh .lemo-opuscar/plugin/skills/lemo-opuscar/scripts/setup.sh deps
       - name: Build documentary with Lemo renderer
         env:
