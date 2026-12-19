@@ -20,5 +20,6 @@ node "$LIB/core/render/video.mjs" "$HERE" --fps 24 --workers 3 --size 1080x1920 
 : "${VOICEOVER_URL:?VOICEOVER_URL is required}"
 curl -fL --retry 3 "$VOICEOVER_URL" -o "$HERE/output/narration.mp3"
 ffmpeg -y -i "$HERE/output/homo-floresiensis-silent.mp4" -i "$HERE/output/narration.mp3" -map 0:v:0 -map 1:a:0 -c:v copy -c:a aac -b:a 192k -t 120 -movflags +faststart "$HERE/output/homo-floresiensis-archive-light-table.mp4"
+cp "$HERE/subtitles.srt" "$HERE/output/homo-floresiensis-archive-light-table.srt"
 ffmpeg -y -i "$HERE/output/homo-floresiensis-archive-light-table.mp4" -vf "select='eq(n,0)+eq(n,576)+eq(n,1488)+eq(n,2256)',scale=270:480,tile=2x2" -frames:v 1 "$HERE/output/contact-sheet.jpg"
 cp "$HERE/output/frame_6.jpg" "$HERE/output/poster.jpg"
