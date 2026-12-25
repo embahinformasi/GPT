@@ -17,12 +17,12 @@ const baseUrl = (process.env.VSUB_BASE_URL || "https://api.vsub.io").replace(/\/
 const voiceId = process.env.VSUB_VOICE_ID || "15CVCzDByBinCIoCblXo";
 const text = (await readFile(resolve(inputArg), "utf8")).trim();
 if (!text) throw new Error("Narration script is empty.");
-if (text.length > 5000) throw new Error(`Vsub TTS accepts up to 5000 characters; got ${text.length}.`);
+if (text.length > 5000) throw new Error(\`Vsub TTS accepts up to 5000 characters; got \${text.length}.\`);
 
-const response = await fetch(`${baseUrl}/v1/text-to-speech`, {
+const response = await fetch(\`\${baseUrl}/v1/text-to-speech\`, {
   method: "POST",
   headers: {
-    Authorization: `Bearer ${apiKey}`,
+    Authorization: \`Bearer \${apiKey}\`,
     "Content-Type": "application/json",
   },
   body: JSON.stringify({
@@ -34,14 +34,14 @@ const response = await fetch(`${baseUrl}/v1/text-to-speech`, {
 
 if (!response.ok) {
   const detail = await response.text();
-  throw new Error(`Vsub TTS failed (HTTP ${response.status}): ${detail.slice(0, 1200)}`);
+  throw new Error(\`Vsub TTS failed (HTTP \${response.status}): \${detail.slice(0, 1200)}\`);
 }
 
 const result = await response.json();
 if (!result.url) throw new Error("Vsub response did not contain an audio URL.");
 
 const audioResponse = await fetch(result.url);
-if (!audioResponse.ok) throw new Error(`Could not download generated audio (HTTP ${audioResponse.status}).`);
+if (!audioResponse.ok) throw new Error(\`Could not download generated audio (HTTP \${audioResponse.status}).\`);
 
 const outputPath = resolve(outputArg);
 await mkdir(dirname(outputPath), { recursive: true });
@@ -58,4 +58,4 @@ await writeFile(outputPath.replace(/\.mp3$/i, ".json"), JSON.stringify({
   bytes: audio.length,
 }, null, 2) + "\n");
 
-console.log(`Vsub narration saved: ${outputPath} (${audio.length} bytes; ${result.characters ?? text.length} characters)`);
+console.log(\`Vsub narration saved: \${outputPath} (\${audio.length} bytes; \${result.characters ?? text.length} characters)\`);
