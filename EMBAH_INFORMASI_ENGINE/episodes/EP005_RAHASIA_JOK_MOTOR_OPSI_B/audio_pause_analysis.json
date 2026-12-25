@@ -1,0 +1,15 @@
+{
+  "episode": "EP005_RAHASIA_JOK_MOTOR_OPSI_B",
+  "method": "ffmpeg silencedetect noise=-35dB duration>=0.18s",
+  "note": "Silence windows are candidate edit boundaries only. They are not speech transcription and must be auditioned before cutting.",
+  "tracks": [
+    {"speaker":"Narator","file":"Narator.mp3","duration_seconds":42.396688,"candidate_pauses":[[1.613,2.112],[4.377,4.804],[9.584,9.766],[12.621,13.434],[13.885,14.103],[17.333,17.592],[20.898,21.666],[26.713,27.466],[28.927,29.268],[32.651,33.401],[36.298,36.740],[38.218,38.574],[42.086,42.397]]},
+    {"speaker":"Embul","file":"Embul.mp3","duration_seconds":21.733875,"candidate_pauses":[[0.247,0.717],[1.856,2.506],[4.212,4.608],[6.491,6.899],[11.838,12.307],[16.495,16.853],[21.446,21.734]]},
+    {"speaker":"Igit","file":"Igit-jok.mp3","duration_seconds":21.159125,"candidate_pauses":[[0.484,0.950],[1.906,2.527],[2.704,3.112],[4.464,4.901],[7.393,8.191],[9.560,10.150],[11.429,11.811],[12.343,12.731],[13.152,13.520],[16.940,17.426],[18.900,19.180],[20.905,21.159]]},
+    {"speaker":"Dower","file":"Dower.mp3","duration_seconds":22.465250,"candidate_pauses":[[0.407,0.994],[1.277,1.733],[2.891,3.480],[3.962,4.346],[6.215,6.891],[7.756,8.022],[9.368,10.240],[10.643,11.031],[11.477,12.054],[13.140,13.407],[15.160,15.655],[17.851,18.067],[19.216,19.522],[22.188,22.465]]},
+    {"speaker":"Ibu Inah","file":"IBU-Inah.mp3","duration_seconds":10.631813,"candidate_pauses":[[0.231,0.581],[2.266,2.806],[4.418,5.023],[6.004,6.259],[10.346,10.632]]},
+    {"speaker":"Ibu Anti","file":"Ibu-Anti.mp3","duration_seconds":10.396688,"candidate_pauses":[[0.260,0.673],[3.073,3.771],[7.446,7.905],[10.093,10.397]]},
+    {"speaker":"Mas Icin","file":"Mas-Icin.mp3","duration_seconds":5.799125,"candidate_pauses":[[0.182,0.653],[5.538,5.799]]},
+    {"speaker":"Mimi","file":"Mimi.mp3","duration_seconds":3.761625,"candidate_pauses":[[3.502,3.762]]}
+  ]
+}
