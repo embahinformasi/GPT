@@ -1,0 +1,38 @@
+name: Stick3D — Vsub Narration
+
+on:
+  workflow_dispatch:
+    inputs:
+      voice_id:
+        description: Vsub voice ID
+        required: true
+        default: "15CVCzDByBinCIoCblXo"
+
+permissions:
+  contents: read
+
+jobs:
+  narration:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Generate narration with Vsub
+        env:
+          VSUB_API_KEY: ${{ secrets.VSUB_API_KEY }}
+          VSUB_BASE_URL: https://api.vsub.io
+          VSUB_VOICE_ID: ${{ inputs.voice_id }}
+        run: |
+          node scripts/vsub-tts.mjs films/stainless-steel-stick3d/script.txt output/stick3d-narration.mp3
+      - name: Upload narration artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: stick3d-vsub-narration
+          path: |
+            output/stick3d-narration.mp3
+            output/stick3d-narration.json
+          if-no-files-found: error
+          retention-days: 14
