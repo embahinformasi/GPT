@@ -19,12 +19,21 @@ const text = (await readFile(resolve(inputArg), "utf8")).trim();
 if (!text) throw new Error("Narration script is empty.");
 if (text.length > 5000) throw new Error(\`Vsub TTS accepts up to 5000 characters; got \${text.length}.\`);
 
+const authHeaders = { Authorization: \`Bearer \${apiKey}\` };
+const voicesResponse = await fetch(\`\${baseUrl}/v1/voices\`, { headers: authHeaders });
+if (!voicesResponse.ok) {
+  throw new Error(\`Vsub voice-list check failed (HTTP \${voicesResponse.status}). Check VSUB_API_KEY.\`);
+}
+const voicesData = await voicesResponse.json();
+const voices = voicesData.voices ?? [];
+if (!voices.some((voice) => voice.id === voiceId)) {
+  const names = voices.slice(0, 12).map((voice) => \`\${voice.name} [\${voice.id}]\`).join(", ");
+  throw new Error(\`Voice ID \${voiceId} was not found in this workspace. Available examples: \${names}\`);
+}
+
 const response = await fetch(\`\${baseUrl}/v1/text-to-speech\`, {
   method: "POST",
-  headers: {
-    Authorization: \`Bearer \${apiKey}\`,
-    "Content-Type": "application/json",
-  },
+  headers: { ...authHeaders, "Content-Type": "application/json" },
   body: JSON.stringify({
     text,
     voiceId,
@@ -51,6 +60,7 @@ await writeFile(outputPath.replace(/\.mp3$/i, ".json"), JSON.stringify({
   provider: "Vsub",
   baseUrl,
   voiceId,
+  voiceName: voices.find((voice) => voice.id === voiceId)?.name ?? null,
   vsubAudioId: result.id ?? null,
   characters: result.characters ?? text.length,
   expiresAt: result.expiresAt ?? null,
