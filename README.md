@@ -32,3 +32,10 @@ Output: `output/jakarta-miniature.mp4`.
 - Edit camera movement, traffic motion and captions in `src/scene.js`.
 
 This is an initial visual prototype, not a finished factual documentary. Add verified narration, source cards and final editorial timing before publishing.
+
+
+## EMBAH INFORMASI — Living World Engine v31
+
+The Embul Pop-up Book / Desa Konoha render guide is maintained in [`EMBAH_INFORMASI_ENGINE/`](EMBAH_INFORMASI_ENGINE/README.md). The active engine target is `engine_v4`; see the skill guide at [`EMBAH_INFORMASI_ENGINE/embul-chibi-vector-rig/SKILL.md`](EMBAH_INFORMASI_ENGINE/embul-chibi-vector-rig/SKILL.md).
+
+> Note: this repository currently contains the v31 guide/skill registration. The full engine implementation files from the original ZIP still need to be added before GitHub Actions can execute this render engine end-to-end.
