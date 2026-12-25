@@ -1,0 +1,19 @@
+{
+  "episode": "EP005",
+  "title": "Rahasia Jok Motor & Kertas Angka 17!",
+  "continuity": "Lanjutan Opsi B Desa Konoha",
+  "sample_rate_note": "Use supplied MP3 files as original source performances.",
+  "tracks": [
+    {"speaker":"Narator","file":"Narator.mp3","duration_seconds":42.396688},
+    {"speaker":"Embul","file":"Embul.mp3","duration_seconds":21.733875},
+    {"speaker":"Igit","file":"Igit-jok.mp3","duration_seconds":21.159125},
+    {"speaker":"Dower","file":"Dower.mp3","duration_seconds":22.465250},
+    {"speaker":"Ibu Inah","file":"IBU-Inah.mp3","duration_seconds":10.631813},
+    {"speaker":"Ibu Anti","file":"Ibu-Anti.mp3","duration_seconds":10.396688},
+    {"speaker":"Mas Icin","file":"Mas-Icin.mp3","duration_seconds":5.799125},
+    {"speaker":"Mimi","file":"Mimi.mp3","duration_seconds":3.761625}
+  ],
+  "total_source_duration_seconds": 138.344189,
+  "total_source_duration_display": "00:02:18.344",
+  "source_audio_policy": "Do not regenerate or replace the user's original voices. Build per-line clips and interleave them in the exact script order before calculating final runtime."
+}
