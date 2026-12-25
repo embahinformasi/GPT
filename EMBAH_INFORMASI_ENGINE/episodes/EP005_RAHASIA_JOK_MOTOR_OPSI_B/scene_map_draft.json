@@ -1,0 +1,29 @@
+{
+  "episodeId": "EP005_RAHASIA_JOK_MOTOR_OPSI_B",
+  "engine": "engine_v4",
+  "engineVersion": "MASTER_ENGINE_v31_LIVING_WORLD",
+  "sceneCount": 4,
+  "aspectRatio": "9:16",
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "timeOfDay": "sore",
+  "locations": [
+    {"id":"SC01_GANG_IBU_INAH","background":"BG-01","characters":["embul","igit","dower","inah","masIcin"],"props":["motor_hijau","kunci_motor","nota_basah","bungkus_pakan_ikan"]},
+    {"id":"SC02_WARUNG_IBU_ANTI","background":"BG-02","characters":["embul","igit","dower","ibuAnti","mimi"],"props":["etalase_warung","bungkusan_kain_hitam_reference"]},
+    {"id":"SC03_JALAN_MENUJU_KOLAM","background":"BG-01_TO_BG-03_TRANSITION","characters":["embul","igit","dower"],"props":["village_environment_activity"]},
+    {"id":"SC04_KOLAM_IKAN","background":"BG-03","characters":["embul","igit","dower","inah"],"props":["bangku_kayu","kain_hitam_basah","catatan","jaket_hujan","termos_kopi"]}
+  ],
+  "backgroundFirst": true,
+  "spatialMaps": {
+    "walkableArea": "PENDING_AFTER_BG_LOCK",
+    "solidColliders": "PENDING_AFTER_BG_LOCK",
+    "gateZones": "PENDING_AFTER_BG_LOCK",
+    "occlusionMaskDepthY": "PENDING_AFTER_BG_LOCK",
+    "baseYFootY": "PENDING_AFTER_BG_LOCK"
+  },
+  "cameraPolicy": "Anti-Dizzy Steady Camera; medium/group shots 4-6 seconds where action permits.",
+  "audioManifest": "audio_manifest.json",
+  "timelineStatus": "PENDING_PER_LINE_AUDIO_SEGMENTATION",
+  "renderStatus": "NOT_STARTED"
+}
