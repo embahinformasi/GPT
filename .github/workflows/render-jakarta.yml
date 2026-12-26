@@ -36,8 +36,9 @@ jobs:
         env:
           LEMO_OPUSCAR_HOME: ${{ runner.temp }}/lemo-opuscar
         run: |
-          sh plugin/skills/lemo-opuscar/scripts/setup.sh demo paper-popup
-          sh plugin/skills/lemo-opuscar/scripts/setup.sh deps voice music
+          git clone --depth 1 https://github.com/lemomo-ai/lemo-opuscar.git "$LEMO_OPUSCAR_HOME"
+          sh "$LEMO_OPUSCAR_HOME/plugin/skills/lemo-opuscar/scripts/setup.sh" demo paper-popup
+          sh "$LEMO_OPUSCAR_HOME/plugin/skills/lemo-opuscar/scripts/setup.sh" deps voice music
           sh "$LEMO_OPUSCAR_HOME/tools/fetch.sh" hdri
 
       - name: Apply Ciby character replacement to the official demo
