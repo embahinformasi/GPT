@@ -52,10 +52,9 @@ jobs:
           LIB: ${{ runner.temp }}/lemo-opuscar
         run: |
           node .ciby-adaptation/render/lemo-opuscar/paper-popup-ciby/apply-ciby-patch.mjs "$LIB/styles/paper-popup/demo"
-          node --input-type=module --check < "$LIB/styles/paper-popup/demo/ciby-character.js"
-          node --check "$LIB/styles/paper-popup/demo/actors.js"
-          node --check "$LIB/styles/paper-popup/demo/main.js"
-          node --check "$LIB/styles/paper-popup/demo/story.js"
+          for file in ciby-character.js actors.js main.js story.js; do
+            node --input-type=module --check < "$LIB/styles/paper-popup/demo/$file"
+          done
 
       - name: Render the complete Paper Pop-up Ciby film
         env:
