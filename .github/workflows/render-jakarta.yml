@@ -41,7 +41,7 @@ jobs:
           sh "$LEMO_OPUSCAR_HOME/plugin/skills/lemo-opuscar/scripts/setup.sh" deps voice music
           sh "$LEMO_OPUSCAR_HOME/tools/fetch.sh" hdri
 
-      - name: Apply Ciby character replacement to the official demo
+      - name: Apply verified Ciby character replacement to the official demo
         env:
           LIB: ${{ runner.temp }}/lemo-opuscar
         run: |
