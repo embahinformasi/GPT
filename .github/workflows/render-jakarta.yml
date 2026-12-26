@@ -29,11 +29,7 @@ jobs:
           node-version: 22
       - run: |
           sudo apt-get update
-          sudo apt-get install -y python3.12-venv zsh curl xz-utils git
-          mkdir -p "$RUNNER_TEMP/ffmpeg"
-          curl -fsSL https://johnvansickle.com/ffmpeg/releases/ffmpeg-release-amd64-static.tar.xz -o "$RUNNER_TEMP/ffmpeg.tar.xz"
-          tar -xJf "$RUNNER_TEMP/ffmpeg.tar.xz" -C "$RUNNER_TEMP/ffmpeg" --strip-components=1
-          echo "$RUNNER_TEMP/ffmpeg" >> "$GITHUB_PATH"
+          sudo apt-get install -y python3.12-venv zsh curl git ffmpeg
           ffmpeg -version | head -n 1
 
       - name: Fetch Lemo Opuscar and install render, voice and music tiers
