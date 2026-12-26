@@ -1,5 +1,9 @@
 name: Lemo Opuscar — Paper Pop-up Ciby Demo
 on:
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/render-jakarta.yml
   workflow_dispatch:
 permissions:
   contents: read
