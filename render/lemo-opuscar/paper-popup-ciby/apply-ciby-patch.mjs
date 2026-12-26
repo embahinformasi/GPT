@@ -26,7 +26,12 @@ actors = replaceOnce(actors,
   "import * as A from './art.js';",
   "import * as A from './art.js';\nimport * as C from './ciby-character.js';",
   'actors import');
-actors = replaceOnce(actors, 'cv(A.PIP_W, A.PIP_H)', 'cv(C.CIBY_W, C.CIBY_H)', 'character canvas size');
+{
+  const from = 'cv(A.PIP_W, A.PIP_H)';
+  const count = actors.split(from).length - 1;
+  if (count !== 2) throw new Error(`character canvas size: expected 2 matches (front and back), found ${count}`);
+  actors = actors.split(from).join('cv(C.CIBY_W, C.CIBY_H)');
+}
 actors = replaceOnce(actors, '1050 / A.PIP_H', '1050 / C.CIBY_H', 'character anchor height');
 actors = replaceOnce(actors, "A.drawPip(cF.getContext('2d'), {}); A.drawPipBack(cB.getContext('2d'), {});",
   "C.drawCiby(cF.getContext('2d'), {}); C.drawCibyBack(cB.getContext('2d'), {});", 'front/back character render');
