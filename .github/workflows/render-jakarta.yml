@@ -1,41 +1,72 @@
-name: Lemo Opuscar — Archive Light Table / Homo floresiensis
+name: Lemo Opuscar — Paper Pop-up Ciby Demo
 on:
-  push:
-    branches: [main]
   workflow_dispatch:
 permissions:
   contents: read
 jobs:
-  render:
-    runs-on: ubuntu-latest
-    timeout-minutes: 60
+  render-paper-popup-ciby:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 360
     steps:
-      - uses: actions/checkout@v4
-      - name: Install system dependencies
-        run: |
+      - name: Checkout project
+        uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Checkout Ciby adaptation source
+        uses: actions/checkout@v4
+        with:
+          ref: feature/lemo-paper-popup-ciby
+          path: .ciby-adaptation
+
+      - name: Install Node, Python, zsh and system tools
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: |
           sudo apt-get update
-          sudo apt-get install -y ffmpeg python3-venv
-      - name: Fetch Lemo Opuscar engine
-        run: |
-          git clone --depth 1 https://github.com/lemomo-ai/lemo-opuscar.git .lemo-opuscar
-          export LEMO_OPUSCAR_HOME="$GITHUB_WORKSPACE/.lemo-opuscar"
-          sh .lemo-opuscar/plugin/skills/lemo-opuscar/scripts/setup.sh deps
-      - name: Build documentary with Lemo renderer
+          sudo apt-get install -y python3.12-venv zsh curl xz-utils git
+          mkdir -p "$RUNNER_TEMP/ffmpeg"
+          curl -fsSL https://johnvansickle.com/ffmpeg/releases/ffmpeg-release-amd64-static.tar.xz -o "$RUNNER_TEMP/ffmpeg.tar.xz"
+          tar -xJf "$RUNNER_TEMP/ffmpeg.tar.xz" -C "$RUNNER_TEMP/ffmpeg" --strip-components=1
+          echo "$RUNNER_TEMP/ffmpeg" >> "$GITHUB_PATH"
+          ffmpeg -version | head -n 1
+
+      - name: Fetch Lemo Opuscar and install render, voice and music tiers
         env:
-          LIB: ${{ github.workspace }}/.lemo-opuscar
-          VOICEOVER_URL: https://assets.vidiq.com/voiceovers/a225bb12-6f7e-436b-8656-c3c1edbcbb75/956d90c9-8cf0-44c2-9bda-c6c57d35864a.mp3
+          LEMO_OPUSCAR_HOME: ${{ runner.temp }}/lemo-opuscar
         run: |
-          chmod +x films/homo-floresiensis/build.sh
-          sh films/homo-floresiensis/build.sh
-      - name: Upload film and review frames
+          sh plugin/skills/lemo-opuscar/scripts/setup.sh demo paper-popup
+          sh plugin/skills/lemo-opuscar/scripts/setup.sh deps voice music
+          sh "$LEMO_OPUSCAR_HOME/tools/fetch.sh" hdri
+
+      - name: Apply Ciby character replacement to the official demo
+        env:
+          LIB: ${{ runner.temp }}/lemo-opuscar
+        run: |
+          node .ciby-adaptation/render/lemo-opuscar/paper-popup-ciby/apply-ciby-patch.mjs "$LIB/styles/paper-popup/demo"
+          node --check "$LIB/styles/paper-popup/demo/ciby-character.js"
+          node --check "$LIB/styles/paper-popup/demo/actors.js"
+          node --check "$LIB/styles/paper-popup/demo/main.js"
+          node --check "$LIB/styles/paper-popup/demo/story.js"
+
+      - name: Render the complete Paper Pop-up Ciby film
+        env:
+          LIB: ${{ runner.temp }}/lemo-opuscar
+          OUT: ${{ github.workspace }}/output
+          WORKERS: 4
+        run: |
+          mkdir -p "$OUT"
+          sh "$LIB/styles/paper-popup/demo/build.sh"
+
+      - name: Upload Ciby film, subtitles, poster and review frames
         uses: actions/upload-artifact@v4
         with:
-          name: homo-floresiensis-archive-light-table
+          name: lemo-paper-popup-ciby
           path: |
-            films/homo-floresiensis/output/*.mp4
-            films/homo-floresiensis/output/*.jpg
-            films/homo-floresiensis/output/*.srt
-            films/homo-floresiensis/FACTS.md
-            films/homo-floresiensis/CREDITS
+            output/paper-popup.mp4
+            output/paper-popup.srt
+            output/poster.jpg
+            output/styleframe.jpg
           if-no-files-found: error
           retention-days: 14
