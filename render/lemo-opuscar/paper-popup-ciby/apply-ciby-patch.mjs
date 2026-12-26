@@ -24,7 +24,7 @@ const ciby = fs.readFileSync(path.join(here, 'ciby-character.js'), 'utf8');
 let actors = read('actors.js');
 actors = replaceOnce(actors,
   "import * as A from './art.js';",
-  "import * as A from './art.js';\\nimport * as C from './ciby-character.js';",
+  "import * as A from './art.js';\nimport * as C from './ciby-character.js';",
   'actors import');
 actors = replaceOnce(actors, 'cv(A.PIP_W, A.PIP_H)', 'cv(C.CIBY_W, C.CIBY_H)', 'character canvas size');
 actors = replaceOnce(actors, '1050 / A.PIP_H', '1050 / C.CIBY_H', 'character anchor height');
@@ -36,7 +36,7 @@ actors = replaceOnce(actors, "A.drawPip(cF.getContext('2d'), p); A.drawPipBack(c
 let main = read('main.js');
 main = replaceOnce(main,
   "import * as A from './art.js';",
-  "import * as A from './art.js';\\nimport * as C from './ciby-character.js';",
+  "import * as A from './art.js';\nimport * as C from './ciby-character.js';",
   'main import');
 main = replaceOnce(main,
   "const c = cv(A.PIP_W, A.PIP_H); A.drawPip(c.getContext('2d'), { eyes: 'happy', mouth: 'open', armL: 1.9, armR: 1.9, flap: .8 });",
@@ -48,7 +48,7 @@ story = story.replace(/\\bPip\\b/gi, 'Ciby').replace(/皮普/g, '西比');
 
 let credits = read('CREDITS');
 if (!credits.includes('Ciby — original replacement character')) {
-  credits += "\\n\\nAdaptation note: Ciby is the original replacement character created for this adaptation. Crumple and Fold, the sets, props, story, animation, music and third-party assets remain subject to their original authorship and licenses. Retain this file and all upstream attributions.\\n";
+  credits += "\n\nAdaptation note: Ciby is the original replacement character created for this adaptation. Crumple and Fold, the sets, props, story, animation, music and third-party assets remain subject to their original authorship and licenses. Retain this file and all upstream attributions.\n";
 }
 
 // Commit staged files only after all expected source anchors have passed.
