@@ -27,6 +27,7 @@ actors = replaceOnce(actors,
   "import * as A from './art.js';\nimport * as C from './ciby-character.js';",
   'actors import');
 actors = replaceOnce(actors, 'cv(A.PIP_W, A.PIP_H)', 'cv(C.CIBY_W, C.CIBY_H)', 'character canvas size');
+actors = replaceOnce(actors, '1050 / A.PIP_H', '1050 / C.CIBY_H', 'character anchor height');
 actors = replaceOnce(actors, 'A.drawPip(cF.getContext(\'2d\'), {}); A.drawPipBack(cB.getContext(\'2d\'), {});',
   'C.drawCiby(cF.getContext(\'2d\'), {}); C.drawCibyBack(cB.getContext(\'2d\'), {});', 'front/back character render');
 actors = replaceOnce(actors, 'A.drawPip(cF.getContext(\'2d\'), p); A.drawPipBack(cB.getContext(\'2d\'), p);',
